@@ -1,3 +1,42 @@
+# Project Structure
+
+This is a fork of the [last open-source release of RoboVM](https://github.com/robovm/robovm). The originally seperate repositories have been merged into a single repository.
+
+ * `compiler/` contains the compiler infrastructure and code to package and launch apps on
+   Linux, Mac OS X and iOS. It also contains the native code of the VM.
+ * `dist/` packages everything in `compiler/` into two artifacts used by IDE plugins and
+   the Gradle plugin
+ * `plugins/` contains the Gradle, Eclipse and IDEA plugins, as well as the templates
+
+Note that the groupId of all artifacts has been changed to `com.mobidevelop.robovm` so
+it doesn't collide with the original `org.robovm` groupId. The version has been changed
+to 2.0.0-SNAPSHOT. The artifactIds stay the same to make it easier to use with libGDX.
+
+This fork is meant to be used with [libGDX](https://github.com/libgdx/libgdx/). Normal
+iOS apps have not been tested against it. Use at your own risk.
+
+# Building
+You will need the following dependencies installed (iOS only, never tried Linux):
+
+ * JDK
+ * Maven
+ * CMake
+ * Xcode and command line tools
+ * IntelliJ IDEA 15 or higher, stored under /Applications/IntelliJ IDEA CE.app
+ * OpenSSL development libraries, install via `brew install openssl` on Mac OS X
+ * autoconf, install via `brew install autoconf` on Mac OS X
+ * automake, install via `brew install automake` on Mac OS X
+ * libtool, install via `brew install libtool` on Mac OS X
+
+To build RoboVM locally, execute the `build.sh` script in the root folder. This
+will
+
+ 1. Generate Maven artifacts into your local Maven repository
+ 2. Put the IDEA plugin in `plugins/idea/target`
+ 3. Put the Eclipse plugin in `plugins/eclipse/update-site/target/site`
+
+#Developing with Eclipse 
+
 Eclipse seems to be the easiest to setup to work on RoboVM. The general idea is to run the Eclipse plugin in a second Eclipse instance directly from your main Eclipse instance. This allows you to debug compiler internals as well as the Eclipse plugin. Here's the setup used so far, based on the [old hacking guide](https://github.com/robovm/robovm-docs/blob/13fc4c5ac5232a812767f28121479ef5c3ad836e/en/advanced-topics/hacking.md).
 
 ## Importing into Eclipse
