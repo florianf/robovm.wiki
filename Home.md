@@ -1,5 +1,9 @@
 * **[[Developer Guide]]**
-* [[Current Status]]
+* **What we're currently working on and where you can help**
+ * [[RoboPods bindings to 3rd party libraries]]
+ * [[iOS 10 compatibility]]
+ * [[Implementing a Debugger]]
 * F.A.Q.
  * [[Are non libGDX iOS apps supported?]]
  * [[Is there a debugger available?]]
+ * [[How are bindings to existing native libraries generated?]]
