@@ -1,0 +1,1 @@
+Non libGDX apps should work, but are not tested as well as pure libGDX apps.
